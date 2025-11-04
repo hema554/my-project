@@ -1,0 +1,20 @@
+﻿@model Booking_System.Models.EventDetailsViewModel
+
+<h2>@Model.Title</h2>
+<p>@Model.Description</p>
+<p>@Model.Date.ToShortDateString()</p>
+<p>Organized by: @Model.OrganizerName</p>
+
+@if (Model.UserHasBooked)
+{
+    <p style="color:green">You already booked this event.</p>
+}
+else
+{
+    <a asp-controller="Booking" asp-action="Book" asp-route-id="@Model.Id">Book</a>
+}
+
+<p style="margin-top:10px">
+    <a asp-action="Index">Back to Events</a> |
+    <a asp-controller="Booking" asp-action="MyBookings">My Bookings</a>
+</p>

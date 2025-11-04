@@ -1,0 +1,30 @@
+﻿@model IEnumerable<Booking_System.Models.Booking>
+<h2>My Bookings</h2>
+
+<p>
+    <a asp-controller="Event" asp-action="Index">All Events</a> |
+    <a asp-controller="Account" asp-action="Logout">Logout</a>
+</p>
+
+<table>
+    <thead>
+        <tr>
+            <th>Event</th>
+            <th>Date</th>
+            <th>Details</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var b in Model)
+        {
+            <tr>
+                <td>@b.Event?.Title</td>
+                <td>@b.Event?.Date.ToShortDateString()</td>
+                <td>
+                    <a asp-controller="Event" asp-action="Details" asp-route-id="@b.EventId">Details</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+

@@ -1,0 +1,16 @@
+﻿@model Booking_System.Models.Event
+<h2>Edit Event</h2>
+<form asp-action="Edit" method="post">
+    <input asp-for="Id" type="hidden" />
+    <input asp-for="Title" />
+    <br />
+    <input asp-for="Date" type="date" />
+    <br />
+    <input asp-for="Description" />
+    <br />
+    <input asp-for="OrganizerName" />
+    <br />
+    <button type="submit">Save</button>
+</form>
+<p><a asp-action="Index">Back</a></p>
+
